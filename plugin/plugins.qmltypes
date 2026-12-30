@@ -558,6 +558,7 @@ Module {
         }
         Property { name: "registration"; type: "Registration" }
         Property { name: "registered"; type: "bool" }
+        Property { name: "registrationTechnology"; type: "string"; isReadonly: true }
         Property { name: "voiceCapable"; type: "bool"; isReadonly: true }
         Property { name: "smsCapable"; type: "bool"; isReadonly: true }
     }
@@ -1474,6 +1475,7 @@ Module {
         Property { name: "state"; type: "string"; isReadonly: true }
         Property { name: "startTime"; type: "string"; isReadonly: true }
         Property { name: "information"; type: "string"; isReadonly: true }
+        Property { name: "bearer"; type: "string"; isReadonly: true }
         Property { name: "multiparty"; type: "bool"; isReadonly: true }
         Property { name: "emergency"; type: "bool"; isReadonly: true }
         Property { name: "remoteHeld"; type: "bool"; isReadonly: true }
@@ -1497,6 +1499,10 @@ Module {
         Signal {
             name: "informationChanged"
             Parameter { name: "mcc"; type: "string" }
+        }
+        Signal {
+            name: "bearerChanged"
+            Parameter { name: "bearer"; type: "string" }
         }
         Signal {
             name: "incomingLineChanged"

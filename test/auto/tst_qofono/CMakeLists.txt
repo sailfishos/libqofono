@@ -14,6 +14,8 @@ target_link_libraries(tst_qofonotest-qt${QT_MAJOR_VERSION} PRIVATE
     qofono-qt${QT_MAJOR_VERSION}
 )
 
+add_test(NAME tst_qofonovowifi COMMAND tst_qofonotest-qt${QT_MAJOR_VERSION} testVoWiFiProperties)
+
 install(TARGETS tst_qofonotest-qt${QT_MAJOR_VERSION}
     RUNTIME DESTINATION /opt/tests/libqofono-qt${QT_MAJOR_VERSION}
 )
