@@ -54,6 +54,7 @@ public:
     static const QString PROP_VOICE_CAPABLE;
     static const QString PROP_SMS_CAPABLE;
     static const QString PROP_REGISTRATION;
+    static const QString PROP_WIFI_CALLING;
     static const QString VALUE_REGISTRATION_DISABLED;
     static const QString VALUE_REGISTRATION_ENABLED;
     static const QString VALUE_REGISTRATION_AUTO;
@@ -87,6 +88,7 @@ const QString QOfonoIpMultimediaSystem::Interface::PROP_REGISTRATION_TECHNOLOGY(
 const QString QOfonoIpMultimediaSystem::Interface::PROP_VOICE_CAPABLE(QStringLiteral("VoiceCapable"));
 const QString QOfonoIpMultimediaSystem::Interface::PROP_SMS_CAPABLE(QStringLiteral("SmsCapable"));
 const QString QOfonoIpMultimediaSystem::Interface::PROP_REGISTRATION(QStringLiteral("Registration"));
+const QString QOfonoIpMultimediaSystem::Interface::PROP_WIFI_CALLING(QStringLiteral("WifiCalling"));
 const QString QOfonoIpMultimediaSystem::Interface::VALUE_REGISTRATION_DISABLED(QStringLiteral("disabled"));
 const QString QOfonoIpMultimediaSystem::Interface::VALUE_REGISTRATION_ENABLED(QStringLiteral("enabled"));
 const QString QOfonoIpMultimediaSystem::Interface::VALUE_REGISTRATION_AUTO(QStringLiteral("auto"));
@@ -150,6 +152,9 @@ void QOfonoIpMultimediaSystem::propertyChanged(const QString &property, const QV
         Q_EMIT smsCapableChanged();
     } else if (property == Interface::PROP_REGISTRATION) {
         Q_EMIT registrationChanged();
+    } else if (property == Interface::PROP_WIFI_CALLING) {
+        Q_EMIT wifiCallingSupportedChanged();
+        Q_EMIT wifiCallingChanged();
     }
     SUPER::propertyChanged(property, value);
 }
@@ -196,6 +201,23 @@ bool QOfonoIpMultimediaSystem::voiceCapable() const
 bool QOfonoIpMultimediaSystem::smsCapable() const
 {
     return getBool(Interface::PROP_SMS_CAPABLE);
+}
+
+bool QOfonoIpMultimediaSystem::wifiCallingSupported() const
+{
+    return getProperties().contains(Interface::PROP_WIFI_CALLING);
+}
+
+bool QOfonoIpMultimediaSystem::wifiCalling() const
+{
+    return getBool(Interface::PROP_WIFI_CALLING);
+}
+
+void QOfonoIpMultimediaSystem::setWifiCalling(bool enabled)
+{
+    if (wifiCallingSupported()) {
+        setProperty(Interface::PROP_WIFI_CALLING, enabled);
+    }
 }
 
 void QOfonoIpMultimediaSystem::setRegistered(bool registered)

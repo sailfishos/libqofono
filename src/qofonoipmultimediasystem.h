@@ -32,6 +32,8 @@ class QOFONOSHARED_EXPORT QOfonoIpMultimediaSystem : public QOfonoModemInterface
     Q_PROPERTY(QString registrationTechnology READ registrationTechnology NOTIFY registrationTechnologyChanged)
     Q_PROPERTY(bool voiceCapable READ voiceCapable NOTIFY voiceCapableChanged)
     Q_PROPERTY(bool smsCapable READ smsCapable NOTIFY smsCapableChanged)
+    Q_PROPERTY(bool wifiCallingSupported READ wifiCallingSupported NOTIFY wifiCallingSupportedChanged)
+    Q_PROPERTY(bool wifiCalling READ wifiCalling WRITE setWifiCalling NOTIFY wifiCallingChanged)
     class Interface;
 
 public:
@@ -53,6 +55,9 @@ public:
     QString registrationTechnology() const;
     bool voiceCapable() const;
     bool smsCapable() const;
+    bool wifiCallingSupported() const;
+    bool wifiCalling() const;
+    void setWifiCalling(bool enabled);
 
     bool registerSync(QDBusError *error = Q_NULLPTR);
     bool unregisterSync(QDBusError *error = Q_NULLPTR);
@@ -63,6 +68,8 @@ Q_SIGNALS:
     void registrationTechnologyChanged();
     void voiceCapableChanged();
     void smsCapableChanged();
+    void wifiCallingSupportedChanged();
+    void wifiCallingChanged();
 
 protected:
     QDBusAbstractInterface *createDbusInterface(const QString &path) Q_DECL_OVERRIDE;
