@@ -30,6 +30,8 @@
 
 #include "qofonoconnectioncontext.h"
 #include "qofonoconnectionmanager.h"
+#include "qofonoipmultimediasystem.h"
+#include "qofonovoicecall.h"
 #include "qofonovoicecallmanager.h"
 
 
@@ -78,6 +80,7 @@ private Q_SLOTS:
     void testMessageManager();
 
     void testVoiceCallManager();
+    void testVoWiFiProperties();
 
     void testprovisioning_data();
     void testprovisioning();
@@ -454,6 +457,43 @@ void Tst_qofonoTest::testVoiceCallManager()
     QOfonoVoiceCallManager callManager;
     callManager.setModemPath(modems.at(0));
 
+}
+
+void Tst_qofonoTest::testVoWiFiProperties()
+{
+    struct Ims : QOfonoIpMultimediaSystem {
+        using QOfonoIpMultimediaSystem::updateProperty;
+    } ims;
+    struct Call : QOfonoVoiceCall {
+        using QOfonoVoiceCall::updateProperty;
+    } call;
+
+    QSignalSpy technologyChanged(&ims, &QOfonoIpMultimediaSystem::registrationTechnologyChanged);
+    QSignalSpy bearerChanged(&call, &QOfonoVoiceCall::bearerChanged);
+    QVERIFY(ims.registrationTechnology().isEmpty());
+    QVERIFY(call.bearer().isEmpty());
+
+    const QString technology = QStringLiteral("RegistrationTechnology");
+    const QString bearer = QStringLiteral("Bearer");
+    const QString iwlan = QStringLiteral("iwlan");
+    ims.updateProperty(technology, iwlan);
+    ims.updateProperty(technology, iwlan);
+    QCOMPARE(ims.registrationTechnology(), iwlan);
+    QCOMPARE(technologyChanged.count(), 1);
+
+    call.updateProperty(bearer, QStringLiteral("cellular"));
+    call.updateProperty(bearer, iwlan);
+    call.updateProperty(bearer, iwlan);
+    QCOMPARE(call.bearer(), iwlan);
+    QCOMPARE(bearerChanged.count(), 2);
+    QCOMPARE(bearerChanged.last().first().toString(), iwlan);
+
+    ims.updateProperty(technology, QVariant());
+    call.updateProperty(bearer, QVariant());
+    QVERIFY(ims.registrationTechnology().isEmpty());
+    QVERIFY(call.bearer().isEmpty());
+    QCOMPARE(technologyChanged.count(), 2);
+    QCOMPARE(bearerChanged.count(), 3);
 }
 
 void Tst_qofonoTest::testprovisioning_data()
